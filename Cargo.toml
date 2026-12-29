@@ -1,0 +1,15 @@
+[package]
+name = "twerking"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Classic Skyblock twerk-to-grow mod (Tree Growing Simulator / Twerk It Meal style) for Horizon: crouch repeatedly near saplings, crops, sugar cane, and cactus to bone-meal them."
+
+[package.metadata.horizon]
+sdk = "32847fd831fbc510add5a2596e3350a8df2d0790"
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+
+[dev-dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api", features = ["testing"] }
