@@ -91,21 +91,24 @@ fn apply_config(text: &str) {
     }
 }
 
-/// Deterministic xorshift64 RNG (safe on Desktop, Android, and iOS WASM).
+/// Deterministic SplitMix64 PRNG (safe on Desktop, Android, and iOS WASM).
 pub struct Rng(u64);
 
 impl Rng {
     pub fn new(seed: u64) -> Self {
-        Self(if seed == 0 { 0x9E37_79B9_7F4A_7C15 } else { seed })
+        Self(seed)
+    }
+
+    pub fn next_u64(&mut self) -> u64 {
+        self.0 = self.0.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        let mut z = self.0;
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^ (z >> 31)
     }
 
     pub fn next_f32(&mut self) -> f32 {
-        let mut x = self.0;
-        x ^= x << 13;
-        x ^= x >> 7;
-        x ^= x << 17;
-        self.0 = x;
-        ((x >> 40) as f32) / ((1u32 << 24) as f32)
+        ((self.next_u64() >> 40) as f32) / ((1u32 << 24) as f32)
     }
 }
 
@@ -262,5 +265,24 @@ mod tests {
         assert!(is_vertical_reed("minecraft:sugar_cane"));
         assert!(is_vertical_reed("minecraft:cactus"));
         assert!(!is_twerk_target("minecraft:stone"));
+    }
+
+    #[test]
+    fn rng_small_seeds_well_distributed() {
+        let mut high = 0usize;
+        let mut low = 0usize;
+        for seed in 0..1000u64 {
+            let v = Rng::new(seed).next_f32();
+            assert!((0.0..1.0).contains(&v));
+            if v >= 0.5 {
+                high += 1;
+            } else {
+                low += 1;
+            }
+        }
+        assert!(
+            high > 400 && low > 400,
+            "expected balanced first rolls across seeds 0..1000, got low={low}, high={high}"
+        );
     }
 }

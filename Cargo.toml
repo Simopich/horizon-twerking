@@ -1,6 +1,6 @@
 [package]
 name = "twerking"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 license = "MIT"
 description = "Classic Skyblock twerk-to-grow mod (Tree Growing Simulator / Twerk It Meal style) for Horizon: crouch repeatedly near saplings, crops, sugar cane, and cactus to bone-meal them."

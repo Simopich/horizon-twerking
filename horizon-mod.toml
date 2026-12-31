@@ -1,6 +1,6 @@
 id = "twerking"
 name = "Twerk It Meal"
-version = "0.1.0"
+version = "0.1.1"
 description = "Classic Skyblock twerk-to-grow mod for Horizon: repeatedly crouch (Shift) near saplings, crops, sugar cane, and cactus to trigger bone meal growth and green particles."
 authors = ["Simopich"]
 license = "MIT"
@@ -9,5 +9,5 @@ side = "server"
 capabilities = ["registries"]
 
 [wasm]
-sha512 = "826d95de41862aceb62bd4ccda00115127feaf8a9cec2813a0e7483f8b79a5316782f5055f2ee6a59428b49e74b626a3d7a613b18afee9b83536100a493041f9"
+sha512 = "490024f4209b31620e03b9fb0bcfe0f2ff33500ed416d83a300e4aba56b5057b1e40bb0eaa1f1df001164a092c3f93736c4649652cdb20c6b2f879420b661d49"
 toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
